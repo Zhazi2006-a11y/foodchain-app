@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Вход — FoodRescue{% endblock %}
+
+{% block content %}
+<div class="login-card">
+  <h2>Вход</h2>
+  <form method="POST" action="{{ url_for('login') }}">
+    <label>Email</label>
+    <input type="email" name="email" required>
+    <label>Пароль</label>
+    <input type="password" name="password" required>
+    <button class="primary" type="submit">Войти</button>
+  </form>
+  <p class="muted">Тестовый пользователь: user@example.com / password123</p>
+</div>
+{% endblock %}

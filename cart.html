@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина — FoodChainKZ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+
+<body class="cart-page">
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <div class="logo">🛒</div>
+            <div class="brand-text">
+                <h1>FoodChainKZ</h1>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="/">Главная</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h2 class="cart-title">Ваша корзина</h2>
+
+    {% if not items %}
+        <p class="empty">Корзина пуста 😢</p>
+    {% else %}
+        <div class="cart-wrapper">
+            {% for item in items %}
+            <div class="cart-card">
+
+                <img class="cart-img" src="{{ item.product.image }}" alt="{{ item.product.name }}">
+
+                <div class="cart-info">
+                    <h3>{{ item.product.name }}</h3>
+                    {% if item.product.restaurant %}
+                        <p class="muted">{{ item.product.restaurant }}</p>
+                    {% endif %}
+
+                    <div class="cart-qty-row">
+                        <form method="POST" action="{{ url_for('update_cart') }}">
+                            <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                            <button type="button" class="qty-btn" data-action="dec" data-input="qty{{ item.product.id }}">−</button>
+                            <input id="qty{{ item.product.id }}" type="number" name="quantity" value="{{ item.qty }}" min="1" max="{{ item.product.stock }}">
+                            <button type="button" class="qty-btn" data-action="inc" data-input="qty{{ item.product.id }}">+</button>
+                            <button class="update-btn">Обновить</button>
+                        </form>
+
+                        <form method="POST" action="/cart/remove/{{ item.product.id }}">
+                            <button class="remove-btn">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="cart-price">{{ item.item_total }} ₸</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-total-box">
+            <h3>Итого: {{ total }} ₸</h3>
+            <a href="https://kaspi.kz/" target="_blank" class="checkout-btn">Оформить заказ</a>
+        </div>
+    {% endif %}
+</main>
+
+<footer class="site-footer">
+    © 2025 FoodChainKZ
+</footer>
+
+</body>
+</html>

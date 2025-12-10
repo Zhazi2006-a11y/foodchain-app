@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} — FoodChainKZ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body class="product-page">
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <div class="logo">🍽</div>
+            <div class="brand-text">
+                <h1>FoodChainKZ</h1>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="/">Главная</a>
+            <a href="/cart">Корзина</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <a class="link-back" href="/">← Назад</a>
+
+    <div class="product-detail">
+        <div class="product-image">
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <p class="restaurant">{{ product.restaurant if product.restaurant else '' }}</p>
+
+            <div class="price-row">
+                {% if product.old_price > product.price %}
+                    <span class="old-price">{{ product.old_price }}₸</span>
+                {% endif %}
+                <span class="new-price">{{ product.price }}₸</span>
+            </div>
+
+            <form method="POST" action="/add_to_cart/{{ product.id }}" class="add-cart-form">
+                <label>Количество:</label>
+                <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="dec" data-input="qty">−</button>
+                    <input id="qty" name="quantity" type="number" value="1" min="1" max="{{ product.stock }}">
+                    <button type="button" class="qty-btn" data-action="inc" data-input="qty">+</button>
+                </div>
+                <button type="submit" class="btn-add-cart">Добавить в корзину</button>
+            </form>
+
+            <p class="stock">В наличии: {{ product.stock }} шт.</p>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    © 2025 FoodChainKZ
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TooGoodKaz – Списанная еда по низкой цене</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">FoodChainKZ</div>
+    <nav class="nav">
+        <a href="/">Главная</a>
+        <a href="/about">О нас</a>
+        <a href="/contact">Контакты</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Спаси еду — экономь до 70%</h1>
+    <a href="#products" class="hero-btn">Смотреть предложения</a>
+</section>
+
+<!-- FLASH MESSAGES -->
+{% if messages %}
+<div class="messages">
+    {% for msg in messages %}
+        <div class="msg">{{ msg }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- PRODUCTS LIST -->
+<section id="products" class="products">
+    <h2>Горячие блюда</h2>
+    <div class="product-grid">
+        {% for p in products if p.type == 'hot' %}
+        <div class="product-card">
+            <img src="{{ p.image }}" alt="{{ p.name }}">
+            <h3>{{ p.name }}</h3>
+            <p class="description">{{ p.description }}</p>
+            <p class="price">{{ p.price }} тг</p>
+            <a href="/product/{{ p.id }}" class="btn">Купить</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- DESSERTS SECTION -->
+<section id="desserts" class="deserts">
+    <h2>Десерты</h2>
+    <div class="deserts-grid">
+        {% for p in products if p.type == 'dessert' %}
+        <div class="deserts-card">
+            <img src="{{ p.image }}" alt="{{ p.name }}">
+            <h3>{{ p.name }}</h3>
+            <p class="description">{{ p.description }}</p>
+            <p class="price">{{ p.price }} тг</p>
+            <a href="/product/{{ p.id }}" class="buy-btn">Купить</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2025 FoodChainKz. Все права защищены.</p>
+</footer>
+
+</body>
+</html>
